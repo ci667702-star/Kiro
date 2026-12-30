@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>블랙홀</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="view" tabindex="0" aria-label="블랙홀 화면. 끌면 둘러보고 휠로 거리를 바꿉니다."></canvas>
+<canvas id="rays" aria-hidden="true"></canvas>
+<main id="ui">
+  <div id="caption" aria-live="polite"><h1></h1><p></p></div>
+  <dl id="readout">
+    <div><dt>중심까지</dt><dd id="dist"></dd></div>
+    <div><dt id="k2"></dt><dd id="v2"></dd></div>
+  </dl>
+  <nav id="scenes" aria-label="장면"></nav>
+  <div id="tools">
+    <button id="bend" aria-pressed="true">빛 휘어짐</button>
+    <button id="doppler" aria-pressed="false">회전 효과</button>
+    <button id="hide">화면만 보기</button>
+    <button id="full">전체 화면</button>
+  </div>
+</main>
+<div id="end" hidden><p>여기서부터는 아무도 모릅니다.</p><button id="again">처음으로</button></div>
+<div id="error" role="alert" hidden></div>
+<script src="physics.js"></script>
+<script src="shader.js"></script>
+<script src="render.js"></script>
+<script src="rays.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

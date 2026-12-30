@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>신호등 제어 비교 시뮬레이터</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>신호등이 차를 보고 바뀌면 얼마나 덜 기다릴까?</h1>
+  <nav aria-label="화면">
+    <button data-view="live" aria-pressed="true">나란히 보기</button>
+    <button data-view="result" aria-pressed="false">측정 결과</button>
+  </nav>
+</header>
+
+<main id="live">
+  <section class="roads">
+    <article class="road" data-pane="0"></article>
+    <article class="road" data-pane="1"></article>
+  </section>
+  <section class="desk">
+    <div class="controls">
+      <div class="presets" role="group" aria-label="교통 상황"></div>
+      <label>남북 각각 <input type="range" id="ns" min="0" max="1500" step="50"><output id="nsOut"></output></label>
+      <label>동서 각각 <input type="range" id="ew" min="0" max="1500" step="50"><output id="ewOut"></output></label>
+      <div class="play">
+        <button id="toggle" class="main"></button>
+        <button id="restart">처음부터</button>
+        <div class="speeds" role="group" aria-label="재생 속도">
+          <button data-speed="1">1배</button><button data-speed="4">4배</button><button data-speed="16">16배</button>
+        </div>
+      </div>
+    </div>
+    <figure class="chart">
+      <figcaption>차 한 대당 평균 지연 <span id="clock"></span></figcaption>
+      <div class="plot"><svg id="chart" role="img" aria-label="시간에 따른 차 한 대당 평균 지연 비교"></svg><div id="tip" hidden></div></div>
+    </figure>
+  </section>
+</main>
+
+<main id="result" hidden>
+  <h2 id="finding">네 가지 교통 상황에서 세 가지 신호를 잰다</h2>
+  <p id="method">상황마다 차가 오는 순서를 20가지로 바꿔 15분씩 돌린 평균이다. 대수는 진입 방향 하나에 시간당 들어오는 차의 수다.</p>
+  <div id="bars"></div>
+  <div class="foot">
+    <button id="measure" class="main">측정 시작</button>
+    <p>직진 차량만 다룬 모형이다. 좌우회전, 보행자, 주변 교차로는 넣지 않았으므로 실제 도로의 절감 폭과는 다를 수 있다.</p>
+  </div>
+</main>
+<script src="sim.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

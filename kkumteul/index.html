@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>꿈틀 | 낙서가 걷는 법을 배웁니다</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M3 22q6-14 12-4t13-6' fill='none' stroke='%23d62839' stroke-width='7' stroke-linecap='round'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>꿈틀</h1>
+  <nav aria-label="단계">
+    <button data-go="draw">그리기</button>
+    <button data-go="train">연습</button>
+    <button data-go="race">운동회</button>
+  </nav>
+  <button id="mute" class="plain" aria-pressed="false">소리 켜짐</button>
+</header>
+
+<main id="draw" class="view">
+  <section class="desk">
+    <div class="paperwrap">
+      <canvas id="paper" aria-label="그림 그리는 종이"></canvas>
+      <p id="hint"><b>아무거나 그려 보세요</b><span>동물, 물건, 친구 얼굴, 뭐든 걷게 됩니다</span></p>
+    </div>
+    <div class="tools" role="toolbar" aria-label="그리기 도구">
+      <div id="colors" class="group"></div>
+      <div id="sizes" class="group"></div>
+      <div id="tools" class="group">
+        <button data-tool="pen">펜</button>
+        <button data-tool="fill">채우기</button>
+        <button data-tool="eye">눈알</button>
+        <button data-tool="erase">지우개</button>
+      </div>
+      <div class="group">
+        <button id="undo">되돌리기</button>
+        <button id="flip">좌우 뒤집기</button>
+        <button id="clear">새 종이</button>
+      </div>
+    </div>
+  </section>
+  <aside>
+    <form id="wordform">
+      <label for="word">글자도 걷습니다</label>
+      <div class="row"><input id="word" maxlength="6" placeholder="이름을 넣어 보세요" autocomplete="off"><button>종이에 쓰기</button></div>
+    </form>
+    <div>
+      <h2>보기 그림</h2>
+      <div id="samples"></div>
+    </div>
+    <button id="go" class="main">걷는 법 가르치기</button>
+    <p id="drawmsg" role="status"></p>
+  </aside>
+</main>
+
+<main id="arena" class="view" hidden>
+  <canvas id="stage" aria-label="달리기 화면"></canvas>
+
+  <div id="trainui">
+    <div class="board" aria-live="off">
+      <div><span id="gen" class="flip"></span><em>세대</em></div>
+      <div><span id="rec" class="flip"></span><em>최고 기록(m)</em></div>
+    </div>
+    <figure id="chartbox">
+      <figcaption>세대별 1등 기록</figcaption>
+      <svg id="chart" viewBox="0 0 280 120" role="img" aria-label="세대별 1등 기록 그래프"></svg>
+      <output id="tip" hidden></output>
+    </figure>
+    <p id="caption"></p>
+    <div class="dock">
+      <div class="group" id="worlds" aria-label="연습할 곳"></div>
+      <div class="group">
+        <button id="muscle" aria-pressed="false">근육 보기</button>
+        <button id="fast" aria-pressed="false">빨리 배우기</button>
+        <button id="hold">잠깐 멈춤</button>
+      </div>
+      <div class="group end">
+        <button id="growth" disabled>성장 비교</button>
+        <button id="enter" class="main" disabled>운동회 내보내기</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="raceui" hidden>
+    <section id="lineup">
+      <div class="head"><h2>출전 선수</h2><p id="picked"></p></div>
+      <div id="roster"></div>
+      <div class="foot">
+        <div class="group" id="raceworlds" aria-label="경기장"></div>
+        <button id="start" class="main">20m 달리기 시작</button>
+      </div>
+      <p id="racenote"></p>
+    </section>
+    <p id="call" aria-live="polite"></p>
+    <div id="count" aria-hidden="true"></div>
+    <section id="result" hidden>
+      <h2>경기 결과</h2>
+      <ol id="ranks"></ol>
+      <div class="row"><button id="again" class="main">다시 달리기</button><button id="relineup">선수 바꾸기</button></div>
+    </section>
+  </div>
+
+  <form id="namebox" hidden>
+    <label for="pname">선수 이름</label>
+    <input id="pname" maxlength="10" autocomplete="off">
+    <div class="row"><button class="main">등록하기</button><button type="button" id="namecancel">취소</button></div>
+  </form>
+</main>
+
+<script src="engine.js"></script>
+<script src="samples.js"></script>
+<script src="athletes.js"></script>
+<script src="skin.js"></script>
+<script src="stage.js"></script>
+<script src="coach.js"></script>
+<script src="sound.js"></script>
+<script src="paper.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
